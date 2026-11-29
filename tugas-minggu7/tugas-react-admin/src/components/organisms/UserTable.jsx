@@ -1,4 +1,14 @@
-export default function UserTable({ users, onEditRole, onDelete, canUpdate, canDelete }) {
+export default function UserTable({
+  users,
+  onEditRole,
+  openRoleModal,
+  onDelete,
+  canUpdate,
+  canDelete,
+}) {
+  const listUsers = Array.isArray(users) ? users : users?.data || [];
+  const handleEdit = onEditRole || openRoleModal;
+
   const roleBadgeColor = (role) => {
     if (role === "admin") return "bg-purple-100 text-purple-800 border-purple-200";
     if (role === "dosen") return "bg-blue-100 text-blue-800 border-blue-200";
@@ -18,16 +28,16 @@ export default function UserTable({ users, onEditRole, onDelete, canUpdate, canD
           </tr>
         </thead>
         <tbody>
-          {users.length === 0 ? (
+          {listUsers.length === 0 ? (
             <tr>
               <td colSpan="5" className="py-4 text-center text-gray-500">
                 Data user kosong.
               </td>
             </tr>
           ) : (
-            users.map((item) => (
+            listUsers.map((item) => (
               <tr
-                key={item.id}
+                key={item.id || item.email}
                 className="even:bg-gray-50 odd:bg-white border-b hover:bg-gray-100 transition-colors"
               >
                 <td className="py-3 px-4 font-medium">{item.name}</td>
@@ -58,9 +68,9 @@ export default function UserTable({ users, onEditRole, onDelete, canUpdate, canD
                   </div>
                 </td>
                 <td className="py-3 px-4 text-center space-x-2 whitespace-nowrap">
-                  {canUpdate && (
+                  {canUpdate && handleEdit && (
                     <button
-                      onClick={() => onEditRole(item)}
+                      onClick={() => handleEdit(item)}
                       className="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs"
                     >
                       Atur Role & Akses

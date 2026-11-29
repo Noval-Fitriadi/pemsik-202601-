@@ -11,6 +11,10 @@ export default function MahasiswaTable({
     onDelete(id);
   };
 
+  const listMahasiswa = Array.isArray(mahasiswa)
+    ? mahasiswa
+    : mahasiswa?.data || [];
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left text-gray-700 border-collapse">
@@ -23,14 +27,14 @@ export default function MahasiswaTable({
           </tr>
         </thead>
         <tbody>
-          {mahasiswa.length === 0 ? (
+          {listMahasiswa.length === 0 ? (
             <tr>
               <td colSpan="4" className="py-4 text-center text-gray-500">
                 Data mahasiswa kosong.
               </td>
             </tr>
           ) : (
-            mahasiswa.map((item) => (
+            listMahasiswa.map((item) => (
               <tr
                 key={item.id || item.nim}
                 className="even:bg-gray-50 odd:bg-white border-b hover:bg-gray-100 transition-colors"

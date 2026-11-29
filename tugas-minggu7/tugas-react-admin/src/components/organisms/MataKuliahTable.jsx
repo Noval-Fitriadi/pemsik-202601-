@@ -5,6 +5,10 @@ export default function MataKuliahTable({
   canUpdate,
   canDelete,
 }) {
+  const listMataKuliah = Array.isArray(mataKuliah)
+    ? mataKuliah
+    : mataKuliah?.data || [];
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left text-gray-700 border-collapse">
@@ -19,16 +23,16 @@ export default function MataKuliahTable({
           </tr>
         </thead>
         <tbody>
-          {mataKuliah.length === 0 ? (
+          {listMataKuliah.length === 0 ? (
             <tr>
               <td colSpan="4" className="py-4 text-center text-gray-500">
                 Data mata kuliah kosong.
               </td>
             </tr>
           ) : (
-            mataKuliah.map((item) => (
+            listMataKuliah.map((item) => (
               <tr
-                key={item.id}
+                key={item.id || item.kode_mk}
                 className="even:bg-gray-50 odd:bg-white border-b hover:bg-gray-100 transition-colors"
               >
                 <td className="py-3 px-4 font-medium">{item.kode_mk}</td>

@@ -5,6 +5,8 @@ export default function DosenTable({
   canUpdate,
   canDelete,
 }) {
+  const listDosen = Array.isArray(dosen) ? dosen : dosen?.data || [];
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left text-gray-700 border-collapse">
@@ -19,16 +21,16 @@ export default function DosenTable({
           </tr>
         </thead>
         <tbody>
-          {dosen.length === 0 ? (
+          {listDosen.length === 0 ? (
             <tr>
               <td colSpan="4" className="py-4 text-center text-gray-500">
                 Data dosen kosong.
               </td>
             </tr>
           ) : (
-            dosen.map((item) => (
+            listDosen.map((item) => (
               <tr
-                key={item.id}
+                key={item.id || item.nidn}
                 className="even:bg-gray-50 odd:bg-white border-b hover:bg-gray-100 transition-colors"
               >
                 <td className="py-3 px-4 font-medium">{item.nidn}</td>

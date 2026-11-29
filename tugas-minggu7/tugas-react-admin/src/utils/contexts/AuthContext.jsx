@@ -1,9 +1,6 @@
 import { createContext, useContext, useState } from "react";
 
-const AuthStateContext = createContext({
-  user: null,
-  setUser: () => {},
-});
+const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, _setUser] = useState(() => {
@@ -13,7 +10,6 @@ export const AuthProvider = ({ children }) => {
 
   const setUser = (userData) => {
     _setUser(userData);
-
     if (userData) {
       localStorage.setItem("user", JSON.stringify(userData));
     } else {
@@ -22,10 +18,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthStateContext.Provider value={{ user, setUser }}>
+    <AuthContext.Provider value={{ user, setUser }}>
       {children}
-    </AuthStateContext.Provider>
+    </AuthContext.Provider>
   );
 };
 
-export const useAuthStateContext = () => useContext(AuthStateContext);
+export const AuthContextProvider = AuthProvider;
+export const useAuthStateContext = () => useContext(AuthContext);
