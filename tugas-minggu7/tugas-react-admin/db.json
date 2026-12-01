@@ -116,87 +116,64 @@
       "id": "1",
       "nidn": "0612048801",
       "nama": "Dr. Budi Santoso, M.Kom",
-      "bidang": "Rekayasa Perangkat Lunak"
+      "bidang": "Rekayasa Perangkat Lunak",
+      "max_sks": 12
     },
     {
       "id": "2",
       "nidn": "0615089002",
       "nama": "Siti Aminah, S.Kom, M.Cs",
-      "bidang": "Sistem Informasi"
+      "bidang": "Sistem Informasi",
+      "max_sks": 10
     },
     {
       "id": "3",
       "nidn": "0621038503",
       "nama": "Ahmad Fauzi, M.T",
-      "bidang": "Jaringan Komputer"
+      "bidang": "Jaringan Komputer",
+      "max_sks": 8
     },
     {
       "id": "4",
       "nidn": "0609119204",
       "nama": "Rina Marlina, S.T, M.Kom",
-      "bidang": "Kecerdasan Buatan"
+      "bidang": "Kecerdasan Buatan",
+      "max_sks": 14
     },
     {
       "id": "5",
       "nidn": "0618078705",
       "nama": "Hendra Wijaya, M.Kom",
-      "bidang": "Pemrograman Web"
+      "bidang": "Pemrograman Web",
+      "max_sks": 12
     },
     {
       "id": "6",
       "nidn": "0627019106",
       "nama": "Dewi Lestari, S.Kom, M.Eng",
-      "bidang": "Basis Data"
+      "bidang": "Basis Data",
+      "max_sks": 6
     }
   ],
   "kelas": [
     {
       "id": "1",
-      "kode_kelas": "A11.4501",
-      "nama_kelas": "Pemrograman Sisi Klien - A",
-      "mata_kuliah": "Pemrograman Sisi Klien",
-      "dosen": "Hendra Wijaya, M.Kom",
-      "ruangan": "H.4.2"
+      "mata_kuliah_id": "1",
+      "dosen_id": "5",
+      "mahasiswa_ids": [
+        "1",
+        "2",
+        "3"
+      ]
     },
     {
       "id": "2",
-      "kode_kelas": "A11.4502",
-      "nama_kelas": "Pemrograman Sisi Server - B",
-      "mata_kuliah": "Pemrograman Sisi Server",
-      "dosen": "Dr. Budi Santoso, M.Kom",
-      "ruangan": "H.4.5"
-    },
-    {
-      "id": "3",
-      "kode_kelas": "A11.4503",
-      "nama_kelas": "Basis Data Lanjut - A",
-      "mata_kuliah": "Basis Data Lanjut",
-      "dosen": "Dewi Lestari, S.Kom, M.Eng",
-      "ruangan": "D.2.1"
-    },
-    {
-      "id": "4",
-      "kode_kelas": "A11.4504",
-      "nama_kelas": "Manajemen Proyek TI - C",
-      "mata_kuliah": "Manajemen Proyek TI",
-      "dosen": "Siti Aminah, S.Kom, M.Cs",
-      "ruangan": "H.5.1"
-    },
-    {
-      "id": "5",
-      "kode_kelas": "A11.4505",
-      "nama_kelas": "IMK - A",
-      "mata_kuliah": "Interaksi Manusia dan Komputer",
-      "dosen": "Rina Marlina, S.T, M.Kom",
-      "ruangan": "H.3.4"
-    },
-    {
-      "id": "6",
-      "kode_kelas": "A11.4506",
-      "nama_kelas": "Keamanan Siber - B",
-      "mata_kuliah": "Keamanan Siber",
-      "dosen": "Ahmad Fauzi, M.T",
-      "ruangan": "D.3.2"
+      "mata_kuliah_id": "3",
+      "dosen_id": "6",
+      "mahasiswa_ids": [
+        "1",
+        "4"
+      ]
     }
   ],
   "mahasiswa": [
@@ -204,37 +181,43 @@
       "id": "1",
       "nim": "A11.2020.00001",
       "nama": "Andi",
-      "status": true
+      "status": true,
+      "max_sks": 18
     },
     {
       "id": "2",
       "nim": "A11.2020.00002",
       "nama": "Budi",
-      "status": true
+      "status": true,
+      "max_sks": 20
     },
     {
       "id": "3",
       "nim": "A11.2020.00003",
       "nama": "Ando",
-      "status": true
+      "status": true,
+      "max_sks": 8
     },
     {
       "id": "4",
       "nim": "A11.2020.00004",
       "nama": "Citra",
-      "status": true
+      "status": true,
+      "max_sks": 22
     },
     {
       "id": "5",
       "nim": "A11.2020.00005",
       "nama": "Bagas",
-      "status": true
+      "status": true,
+      "max_sks": 24
     },
     {
       "id": "6",
       "nim": "A11.2020.00006",
       "nama": "Dewi",
-      "status": true
+      "status": true,
+      "max_sks": 18
     }
   ],
   "matakuliah": [
@@ -307,7 +290,12 @@
         "user.page",
         "user.read",
         "user.update",
-        "user.delete"
+        "user.delete",
+        "rencana-studi.page",
+        "rencana-studi.read",
+        "rencana-studi.create",
+        "rencana-studi.update",
+        "rencana-studi.delete"
       ]
     },
     {
