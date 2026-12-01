@@ -16,7 +16,9 @@ export default function Sidebar() {
 
   const navLinkClass = ({ isActive }) =>
     `block px-4 py-2 rounded transition-colors ${
-      isActive ? "bg-blue-600 text-white font-semibold" : "hover:bg-slate-700 text-gray-300"
+      isActive
+        ? "bg-blue-600 text-white font-semibold"
+        : "hover:bg-slate-700 text-gray-300"
     }`;
 
   const permissions = user?.permission || [];
@@ -27,7 +29,8 @@ export default function Sidebar() {
         <div className="mb-6 text-center border-b border-gray-700 pb-4">
           <h1 className="text-xl font-bold">Admin Panel</h1>
           <p className="text-xs text-blue-300 mt-1">
-            {user?.name} • <span className="uppercase font-semibold">{user?.role}</span>
+            {user?.name} •{" "}
+            <span className="uppercase font-semibold">{user?.role}</span>
           </p>
         </div>
 
@@ -60,6 +63,11 @@ export default function Sidebar() {
           {permissions.includes("kelas.page") && (
             <NavLink to="/admin/kelas" className={navLinkClass}>
               Data Kelas
+            </NavLink>
+          )}
+          {permissions.includes("rencana-studi.page") && (
+            <NavLink to="/admin/rencana-studi" className={navLinkClass}>
+              <span>Rencana Studi</span>
             </NavLink>
           )}
         </nav>

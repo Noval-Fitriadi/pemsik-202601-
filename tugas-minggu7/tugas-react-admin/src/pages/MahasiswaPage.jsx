@@ -11,6 +11,8 @@ import {
   useUpdateMahasiswa,
   useDeleteMahasiswa,
 } from "../utils/hooks/useMahasiswa";
+import { useKelas } from "../utils/hooks/useKelas";
+import { useMataKuliah } from "../utils/hooks/useMataKuliah";
 import { useAuthStateContext } from "../utils/contexts/AuthContext";
 import { confirmDelete, confirmUpdate } from "../utils/helpers/SwalHelpers";
 import { toastError } from "../utils/helpers/ToastHelpers";
@@ -27,6 +29,15 @@ export default function MahasiswaPage() {
 
   const { user } = useAuthStateContext();
   const permissions = user?.permission || [];
+  const canUpdate = permissions.includes("mahasiswa.update");
+  const canDelete = permissions.includes("mahasiswa.delete");
+
+  const { data: kelasResult = { data: [] } } = useKelas();
+  const { data: mkResult = { data: [] } } = useMataKuliah();
+  const listKelas = Array.isArray(kelasResult)
+    ? kelasResult
+    : kelasResult?.data || [];
+  const listMatkul = Array.isArray(mkResult) ? mkResult : mkResult?.data || [];
 
   const {
     data: result = { data: [], total: 0 },
@@ -45,6 +56,11 @@ export default function MahasiswaPage() {
   const { mutate: store } = useStoreMahasiswa();
   const { mutate: update } = useUpdateMahasiswa();
   const { mutate: remove } = useDeleteMahasiswa();
+
+  const openEditModal = (mhs) => {
+    setSelectedMahasiswa(mhs);
+    setModalOpen(true);
+  };
 
   const handleSubmit = (formData) => {
     if (selectedMahasiswa) {
@@ -72,6 +88,18 @@ export default function MahasiswaPage() {
       remove(id);
     });
   };
+
+  const getTotalSks = (mhsId) =>
+    listKelas
+      .filter((k) => (k.mahasiswa_ids || []).includes(String(mhsId)))
+      .map(
+        (k) =>
+          Number(
+            listMatkul.find((mk) => String(mk.id) === String(k.mata_kuliah_id))
+              ?.sks
+          ) || 0
+      )
+      .reduce((acc, curr) => acc + curr, 0);
 
   return (
     <Card>
@@ -127,18 +155,17 @@ export default function MahasiswaPage() {
           />
 
           {isLoadingMahasiswa ? (
-            <p className="text-gray-500 text-sm py-4">Memuat data mahasiswa...</p>
+            <p className="text-gray-500 text-sm py-4">
+              Memuat data mahasiswa...
+            </p>
           ) : (
             <MahasiswaTable
               mahasiswa={mahasiswa}
-              isLoading={isLoadingMahasiswa}
-              openEditModal={(item) => {
-                setSelectedMahasiswa(item);
-                setModalOpen(true);
-              }}
+              openEditModal={openEditModal}
               onDelete={handleDelete}
-              canUpdate={permissions.includes("mahasiswa.update")}
-              canDelete={permissions.includes("mahasiswa.delete")}
+              canUpdate={canUpdate}
+              canDelete={canDelete}
+              getTotalSks={getTotalSks}
             />
           )}
 

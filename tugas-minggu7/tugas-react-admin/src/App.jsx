@@ -1,3 +1,4 @@
+import RencanaStudiPage from "./pages/RencanaStudiPage";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
@@ -54,6 +55,7 @@ export default function App() {
               <Route path="matakuliah" element={<MataKuliahPage />} />
               <Route path="kelas" element={<KelasPage />} />
               <Route path="users" element={<UserPage />} />
+              <Route path="rencana-studi" element={<RencanaStudiPage />} />
             </Route>
           </Route>
         </Routes>
