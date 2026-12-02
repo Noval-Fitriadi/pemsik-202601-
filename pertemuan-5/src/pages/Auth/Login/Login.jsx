@@ -1,14 +1,18 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { login } from "@/Utils/Apis/AuthApi";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { user, setUser } = useAuthStateContext();
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
+
+  if (user) return <Navigate to="/admin/dashboard" replace />;
 
   const handleChange = (e) => {
     setForm({
@@ -22,10 +26,13 @@ const Login = () => {
     const { email, password } = form;
 
     try {
-      const user = await login(email, password);
-      localStorage.setItem("user", JSON.stringify(user));
+      const userData = await login(email, password);
+      setUser(userData);
       toastSuccess("Login berhasil!");
-      navigate("/admin/dashboard");
+
+      setTimeout(() => {
+        navigate("/admin/dashboard");
+      }, 10);
     } catch (err) {
       toastError(err.message);
     }

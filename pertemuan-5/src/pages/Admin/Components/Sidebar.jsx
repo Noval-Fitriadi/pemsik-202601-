@@ -1,37 +1,42 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 
 const Sidebar = () => {
-  const navigate = useNavigate();
-  
-  const handleLogout = () => {
-    localStorage.removeItem("isLoggedIn");
-    navigate("/login");
-  };
-
-  const navItemClass = ({ isActive }) =>
-    `block py-2 px-4 rounded transition-colors ${
-      isActive ? "bg-[#172554] font-bold" : "hover:bg-[#172554]"
-    }`;
+  const { user } = useAuthStateContext();
 
   return (
-    <aside className="w-64 bg-[#1e3a8a] text-white flex flex-col justify-between p-4">
-      <div>
-        <h1 className="text-xl font-bold mb-6">Admin Panel</h1>
-        <nav className="space-y-2">
-          <NavLink to="/admin/dashboard" className={navItemClass}>
+    <aside className="bg-blue-900 text-white w-64 min-h-screen p-4">
+      <div className="mb-6">
+        <h1 className="text-xl font-bold">Admin Panel</h1>
+      </div>
+
+      <nav className="space-y-2">
+        {user?.permission?.includes("dashboard.page") && (
+          <NavLink
+            to="/admin/dashboard"
+            className={({ isActive }) =>
+              `block px-4 py-2 rounded transition ${
+                isActive ? "bg-blue-950 font-semibold" : "hover:bg-blue-800"
+              }`
+            }
+          >
             Dashboard
           </NavLink>
-          <NavLink to="/admin/mahasiswa" className={navItemClass}>
+        )}
+
+        {user?.permission?.includes("mahasiswa.page") && (
+          <NavLink
+            to="/admin/mahasiswa"
+            className={({ isActive }) =>
+              `block px-4 py-2 rounded transition ${
+                isActive ? "bg-blue-950 font-semibold" : "hover:bg-blue-800"
+              }`
+            }
+          >
             Data Mahasiswa
           </NavLink>
-        </nav>
-      </div>
-      <button
-        onClick={handleLogout}
-        className="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded mt-4 cursor-pointer transition-colors"
-      >
-        Logout
-      </button>
+        )}
+      </nav>
     </aside>
   );
 };

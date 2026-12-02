@@ -1,10 +1,13 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { confirmLogout } from "@/Utils/Helpers/SwalHelpers";
+import { toastSuccess } from "@/Utils/Helpers/ToastHelpers";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 import Button from "@/Pages/Admin/Components/Button";
 
 const Header = () => {
   const navigate = useNavigate();
+  const { user, setUser } = useAuthStateContext();
+
   const toggleProfileMenu = () => {
     const menu = document.getElementById("profileMenu");
     if (menu) menu.classList.toggle("hidden");
@@ -12,15 +15,22 @@ const Header = () => {
 
   const handleLogout = () => {
     confirmLogout(() => {
-      localStorage.removeItem("user");
+      setUser(null);
       toastSuccess("Logout berhasil!");
       navigate("/login");
     });
   };
+
   return (
     <header className="bg-white shadow-md">
       <div className="flex justify-between items-center px-6 py-4">
-        <h1 className="text-2xl font-semibold text-gray-800">Mahasiswa</h1>
+        <div>
+          <h1 className="text-2xl font-semibold text-gray-800">Mahasiswa</h1>
+          <p className="text-sm text-gray-500">
+            Login sebagai: <strong className="text-gray-700">{user?.role}</strong>
+          </p>
+        </div>
+
         <div className="relative">
           {/* Tombol Profil Bulat Abu-abu */}
           <Button

@@ -1,3 +1,4 @@
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -19,6 +20,7 @@ const Mahasiswa = () => {
   const [form, setForm] = useState({ id: "", nim: "", nama: "" });
   const [isEdit, setIsEdit] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { user } = useAuthStateContext();
 
   const fetchMahasiswa = async () => {
     try {
@@ -108,15 +110,19 @@ const Mahasiswa = () => {
     <Card>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold">Data Mahasiswa</h2>
-        <Button onClick={openAddModal}>+ Tambah Mahasiswa</Button>
+        {user?.permission?.includes("mahasiswa.create") && (
+          <Button onClick={openAddModal}>+ Tambah Mahasiswa</Button>
+        )}
       </div>
 
-      <MahasiswaTable
-        data={mahasiswa}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onDetail={(id) => navigate(`/admin/mahasiswa/${id}`)}
-      />
+      {user?.permission?.includes("mahasiswa.read") && (
+        <MahasiswaTable
+          data={mahasiswa}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onDetail={(id) => navigate(`/admin/mahasiswa/${id}`)}
+        />
+      )}
 
       <MahasiswaModal
         isOpen={isModalOpen}
