@@ -1,14 +1,14 @@
-import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 import {
-  getAllMahasiswa,
-  storeMahasiswa,
-  updateMahasiswa,
-  deleteMahasiswa,
-} from "@/Utils/Apis/MahasiswaApi";
+  useMahasiswa,
+  useStoreMahasiswa,
+  useUpdateMahasiswa,
+  useDeleteMahasiswa,
+} from "@/Utils/Hooks/useMahasiswa";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
-import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { toastError } from "@/Utils/Helpers/ToastHelpers";
 import Card from "@/Pages/Admin/Components/Card";
 import Button from "@/Pages/Admin/Components/Button";
 import MahasiswaTable from "./MahasiswaTable";
@@ -16,24 +16,22 @@ import MahasiswaModal from "./MahasiswaModal";
 
 const Mahasiswa = () => {
   const navigate = useNavigate();
-  const [mahasiswa, setMahasiswa] = useState([]);
+  const { user } = useAuthStateContext();
+
+  const { data: mahasiswa = [], isLoading } = useMahasiswa();
+  const { mutate: store } = useStoreMahasiswa();
+  const { mutate: update } = useUpdateMahasiswa();
+  const { mutate: remove } = useDeleteMahasiswa();
+
   const [form, setForm] = useState({ id: "", nim: "", nama: "" });
   const [isEdit, setIsEdit] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { user } = useAuthStateContext();
 
-  const fetchMahasiswa = async () => {
-    try {
-      const res = await getAllMahasiswa();
-      setMahasiswa(res.data);
-    } catch (err) {
-      toastError("Gagal mengambil data mahasiswa");
-    }
+  const resetForm = () => {
+    setForm({ id: "", nim: "", nama: "" });
+    setIsEdit(false);
+    setIsModalOpen(false);
   };
-
-  useEffect(() => {
-    fetchMahasiswa();
-  }, []);
 
   const handleChange = (e) => {
     setForm({
@@ -54,7 +52,7 @@ const Mahasiswa = () => {
     setIsModalOpen(true);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     if (e) e.preventDefault();
 
     if (!form.nim || !form.nama) {
@@ -63,17 +61,9 @@ const Mahasiswa = () => {
     }
 
     if (isEdit) {
-      confirmUpdate(async () => {
-        try {
-          await updateMahasiswa(form.id, { nim: form.nim, nama: form.nama });
-          await fetchMahasiswa();
-          toastSuccess("Data berhasil diperbarui");
-          setForm({ id: "", nim: "", nama: "" });
-          setIsEdit(false);
-          setIsModalOpen(false);
-        } catch (err) {
-          toastError("Gagal memperbarui data");
-        }
+      confirmUpdate(() => {
+        update({ id: form.id, data: { nim: form.nim, nama: form.nama } });
+        resetForm();
       });
     } else {
       const exists = mahasiswa.find((m) => m.nim === form.nim);
@@ -82,27 +72,14 @@ const Mahasiswa = () => {
         return;
       }
 
-      try {
-        await storeMahasiswa({ nim: form.nim, nama: form.nama });
-        await fetchMahasiswa();
-        toastSuccess("Data berhasil ditambahkan");
-        setForm({ id: "", nim: "", nama: "" });
-        setIsModalOpen(false);
-      } catch (err) {
-        toastError("Gagal menambahkan data");
-      }
+      store({ nim: form.nim, nama: form.nama });
+      resetForm();
     }
   };
 
   const handleDelete = (id) => {
-    confirmDelete(async () => {
-      try {
-        await deleteMahasiswa(id);
-        await fetchMahasiswa();
-        toastSuccess("Data berhasil dihapus");
-      } catch (err) {
-        toastError("Gagal menghapus data");
-      }
+    confirmDelete(() => {
+      remove(id);
     });
   };
 
@@ -115,14 +92,17 @@ const Mahasiswa = () => {
         )}
       </div>
 
-      {user?.permission?.includes("mahasiswa.read") && (
-        <MahasiswaTable
-          data={mahasiswa}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onDetail={(id) => navigate(`/admin/mahasiswa/${id}`)}
-        />
-      )}
+      {user?.permission?.includes("mahasiswa.read") &&
+        (isLoading ? (
+          <p className="text-gray-500">Memuat data...</p>
+        ) : (
+          <MahasiswaTable
+            data={mahasiswa}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            onDetail={(id) => navigate(`/admin/mahasiswa/${id}`)}
+          />
+        ))}
 
       <MahasiswaModal
         isOpen={isModalOpen}
