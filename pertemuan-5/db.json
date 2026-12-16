@@ -1,14 +1,44 @@
 {
   "mahasiswa": [
     {
-      "id": "1",
-      "nama": "Andi",
-      "nim": "A11.2020.00001"
+      "id": "2",
+      "nim": "A11.2024.15602",
+      "nama": "Budi Santoso"
     },
     {
-      "nim": "A11.2024.15659",
-      "nama": "noval",
-      "id": "LcShF7E3_mw"
+      "id": "3",
+      "nim": "A11.2024.15603",
+      "nama": "Citra Lestari"
+    },
+    {
+      "id": "4",
+      "nim": "A11.2024.15604",
+      "nama": "Dimas Pratama"
+    },
+    {
+      "id": "5",
+      "nim": "A11.2024.15605",
+      "nama": "Eka Putri Wulandari"
+    },
+    {
+      "id": "6",
+      "nim": "A11.2024.15606",
+      "nama": "Fajar Nugroho"
+    },
+    {
+      "id": "7",
+      "nim": "A11.2024.15607",
+      "nama": "Gita Permatasari"
+    },
+    {
+      "id": "8",
+      "nim": "A11.2024.15608",
+      "nama": "Hendra Wijaya"
+    },
+    {
+      "nim": "A11.2024.15601",
+      "nama": "Ahmad Fauzi",
+      "id": "jCWLCOj"
     }
   ],
   "user": [
@@ -39,6 +69,5 @@
         "krs.read"
       ]
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
