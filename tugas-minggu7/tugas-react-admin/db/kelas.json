@@ -1,14 +1,24 @@
 [
   {
     "id": "1",
+    "kode_kelas": "A11.4501",
+    "nama_kelas": "Kelas A",
     "mata_kuliah_id": "1",
+    "mata_kuliah": "Pemrograman Sisi Klien",
     "dosen_id": "5",
+    "dosen": "Hendra Wijaya, M.Kom",
+    "ruangan": "H.4.1",
     "mahasiswa_ids": ["1", "2", "3"]
   },
   {
     "id": "2",
+    "kode_kelas": "A11.4502",
+    "nama_kelas": "Kelas B",
     "mata_kuliah_id": "3",
+    "mata_kuliah": "Basis Data Lanjut",
     "dosen_id": "6",
+    "dosen": "Dewi Lestari, S.Kom, M.Eng",
+    "ruangan": "H.4.2",
     "mahasiswa_ids": ["1", "4"]
   }
 ]
